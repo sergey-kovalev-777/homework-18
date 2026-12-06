@@ -38,4 +38,39 @@ public class SearchEngine {
         return results;
     }
 
+    public Searchable findBest(String search) throws BestResultNotFound {
+        Searchable best = null;
+        int bestCount = 0;
+        String queryLower = search.toLowerCase();
+
+        for (Searchable searchable : searchables) {
+            if (searchable == null) {
+                continue;
+            }
+            int count = countOccurrences(searchable.getSearchTerm().toLowerCase(), queryLower);
+            if (count > bestCount) {
+                best = searchable;
+                bestCount = count;
+            }
+        }
+
+        if (best == null) {
+            throw new BestResultNotFound(search);
+        }
+        return best;
+    }
+
+    private int countOccurrences(String str, String substring) {
+        int count = 0;
+        int index = 0;
+        int substringIndex = str.indexOf(substring, index);
+        while (substringIndex != -1) {
+            count++;
+            index = substringIndex + substring.length();
+            substringIndex = str.indexOf(substring, index);
+        }
+        return count;
+    }
+
+
 }
