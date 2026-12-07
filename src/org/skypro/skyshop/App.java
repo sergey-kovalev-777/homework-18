@@ -8,8 +8,8 @@ import org.skypro.skyshop.product.SimpleProduct;
 import org.skypro.skyshop.search.BestResultNotFound;
 import org.skypro.skyshop.search.SearchEngine;
 import org.skypro.skyshop.search.Searchable;
-
-import java.util.Arrays;
+import java.util.List;
+import org.skypro.skyshop.product.Product;
 
 
 public class App {
@@ -26,7 +26,7 @@ public class App {
         System.out.println();
 
         // 2. Движок поиска
-        SearchEngine searchEngine = new SearchEngine(10);
+        SearchEngine searchEngine = new SearchEngine();
 
         // 3. Товары в поисковый движок
         searchEngine.add(new SimpleProduct("Яблоко", 100));
@@ -42,16 +42,16 @@ public class App {
 
         // 5. Демонстрация поиска
         System.out.println("Поиск: 'ноутбук'");
-        System.out.println(Arrays.toString(searchEngine.search("ноут")));
+        System.out.println(searchEngine.search("ноут"));
 
         System.out.println("\nПоиск: 'яблоко'");
-        System.out.println(Arrays.toString(searchEngine.search("яблоко")));
+        System.out.println(searchEngine.search("яблоко"));
 
         System.out.println("\nПоиск: 'банан'");
-        System.out.println(Arrays.toString(searchEngine.search("банан")));
+        System.out.println(searchEngine.search("банан"));
 
         System.out.println("\nПоиск: 'чайник' (ничего не найдётся)");
-        System.out.println(Arrays.toString(searchEngine.search("чайник")));
+        System.out.println(searchEngine.search("чайник"));
 
         // 6. Демонстрация проверок данных (намеренно невалидные объекты)
         System.out.println("\n=== Проверки данных ===");
@@ -102,6 +102,19 @@ public class App {
         } catch (BestResultNotFound e) {
             System.out.println("Ошибка: " + e.getMessage());
         }
+
+        // 8. Демонстрация удаления продуктов из корзины
+        System.out.println("\n=== Удаление продуктов ===");
+
+        List<Product> removed = basket.removeByName("Яблоко");
+        System.out.println("Удалённые продукты: " + removed);
+        basket.print();
+
+        List<Product> removedAgain = basket.removeByName("Ананас");
+        if (removedAgain.isEmpty()) {
+            System.out.println("Список пуст");
+        }
+        basket.print();
 
 
     }

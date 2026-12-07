@@ -1,42 +1,35 @@
 package org.skypro.skyshop.search;
 
-public class SearchEngine {
-    private final Searchable[] searchables;
-    private int count;
+import java.util.LinkedList;
+import java.util.List;
 
-    public SearchEngine(int capacity) {
-        this.searchables = new Searchable[capacity];
+
+public class SearchEngine {
+    private final List<Searchable> searchables = new LinkedList<>();
+
+
+    public SearchEngine() {
     }
+
 
     public void add(Searchable searchable) {
-        if (count >= searchables.length) {
-            System.out.println("Невозможно добавить объект поиска");
-            return;
-        }
-        searchables[count] = searchable;
-        count++;
+        searchables.add(searchable);
     }
 
-    public Searchable[] search(String query) {
-        Searchable[] results = new Searchable[5];
-        int resultCount = 0;
+
+    public List<Searchable> search(String query) {
+        List<Searchable> results = new LinkedList<>();
         String queryLower = query.toLowerCase();
 
         for (Searchable searchable : searchables) {
-            if (searchable == null) {
-                continue;
-            }
             String termLower = searchable.getSearchTerm().toLowerCase();
             if (termLower.contains(queryLower)) {
-                results[resultCount] = searchable;
-                resultCount++;
-                if (resultCount == results.length) {
-                    break;
-                }
+                results.add(searchable);
             }
         }
         return results;
     }
+
 
     public Searchable findBest(String search) throws BestResultNotFound {
         Searchable best = null;
@@ -44,9 +37,6 @@ public class SearchEngine {
         String queryLower = search.toLowerCase();
 
         for (Searchable searchable : searchables) {
-            if (searchable == null) {
-                continue;
-            }
             int count = countOccurrences(searchable.getSearchTerm().toLowerCase(), queryLower);
             if (count > bestCount) {
                 best = searchable;
@@ -59,6 +49,7 @@ public class SearchEngine {
         }
         return best;
     }
+
 
     private int countOccurrences(String str, String substring) {
         int count = 0;
