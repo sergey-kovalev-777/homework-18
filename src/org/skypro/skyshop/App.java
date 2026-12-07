@@ -5,9 +5,12 @@ import org.skypro.skyshop.basket.ProductBasket;
 import org.skypro.skyshop.product.DiscountedProduct;
 import org.skypro.skyshop.product.FixPriceProduct;
 import org.skypro.skyshop.product.SimpleProduct;
+import org.skypro.skyshop.search.BestResultNotFound;
 import org.skypro.skyshop.search.SearchEngine;
+import org.skypro.skyshop.search.Searchable;
 
 import java.util.Arrays;
+
 
 public class App {
     public static void main(String[] args) {
@@ -49,5 +52,57 @@ public class App {
 
         System.out.println("\nПоиск: 'чайник' (ничего не найдётся)");
         System.out.println(Arrays.toString(searchEngine.search("чайник")));
+
+        // 6. Демонстрация проверок данных (намеренно невалидные объекты)
+        System.out.println("\n=== Проверки данных ===");
+
+        try {
+            new SimpleProduct("   ", 100);
+        } catch (IllegalArgumentException e) {
+            System.out.println("Ошибка: " + e.getMessage());
+        }
+
+        try {
+            new FixPriceProduct(null);
+        } catch (IllegalArgumentException e) {
+            System.out.println("Ошибка: " + e.getMessage());
+        }
+
+        try {
+            new SimpleProduct("Молоко", 0);
+        } catch (IllegalArgumentException e) {
+            System.out.println("Ошибка: " + e.getMessage());
+        }
+
+        try {
+            new DiscountedProduct("Телефон", -500, 20);
+        } catch (IllegalArgumentException e) {
+            System.out.println("Ошибка: " + e.getMessage());
+        }
+
+        try {
+            new DiscountedProduct("Телефон", 500, 150);
+        } catch (IllegalArgumentException e) {
+            System.out.println("Ошибка: " + e.getMessage());
+        }
+
+        // 7. Демонстрация поиска лучшего результата
+        System.out.println("\n=== Поиск лучшего результата ===");
+
+        try {
+            Searchable best = searchEngine.findBest("ноутбук");
+            System.out.println("Лучший результат для 'ноутбук': " + best.getStringRepresentation());
+        } catch (BestResultNotFound e) {
+            System.out.println("Ошибка: " + e.getMessage());
+        }
+
+        try {
+            Searchable best = searchEngine.findBest("чайник");
+            System.out.println("Лучший результат для 'чайник': " + best.getStringRepresentation());
+        } catch (BestResultNotFound e) {
+            System.out.println("Ошибка: " + e.getMessage());
+        }
+
+
     }
 }
