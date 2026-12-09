@@ -1,36 +1,48 @@
 package org.skypro.skyshop.basket;
 
 import org.skypro.skyshop.product.Product;
+import java.util.Iterator;
+import java.util.LinkedList;
+import java.util.List;
+
 
 public class ProductBasket {
-    private static final int CAPACITY = 5;
-    private final Product[] products = new Product[CAPACITY];
-    private int count;
+    private final List<Product> products = new LinkedList<>();
+
 
     public void addProduct(Product product) {
-        if (count >= CAPACITY) {
-            System.out.println("Невозможно добавить продукт");
-            return;
-        }
-        products[count] = product;
-        count++;
+        products.add(product);
     }
+
 
     public void print() {
         int total = 0;
         int specialCount = 0;
 
         for (Product product : products) {
-            if (product != null) {
-                System.out.println(product);
-                total += product.getPrice();
-                if (product.isSpecial()) {
-                    specialCount++;
-                }
+            System.out.println(product);
+            total += product.getPrice();
+            if (product.isSpecial()) {
+                specialCount++;
             }
         }
 
         System.out.println("Итого: " + total);
         System.out.println("Специальных товаров: " + specialCount);
     }
+
+    public List<Product> removeByName(String name) {
+        List<Product> removed = new LinkedList<>();
+        Iterator<Product> iterator = products.iterator();
+        while (iterator.hasNext()) {
+            Product product = iterator.next();
+            if (product.getName().equals(name)) {
+                iterator.remove();
+                removed.add(product);
+            }
+        }
+        return removed;
+    }
+
+
 }
