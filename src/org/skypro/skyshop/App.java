@@ -42,16 +42,16 @@ public class App {
 
         // 5. Демонстрация поиска
         System.out.println("Поиск: 'ноутбук'");
-        System.out.println(searchEngine.search("ноут"));
+        System.out.println(searchEngine.search("ноут").values());
 
         System.out.println("\nПоиск: 'яблоко'");
-        System.out.println(searchEngine.search("яблоко"));
+        System.out.println(searchEngine.search("яблоко").values());
 
         System.out.println("\nПоиск: 'банан'");
-        System.out.println(searchEngine.search("банан"));
+        System.out.println(searchEngine.search("банан").values());
 
         System.out.println("\nПоиск: 'чайник' (ничего не найдётся)");
-        System.out.println(searchEngine.search("чайник"));
+        System.out.println(searchEngine.search("чайник").values());
 
         // 6. Демонстрация проверок данных (намеренно невалидные объекты)
         System.out.println("\n=== Проверки данных ===");
