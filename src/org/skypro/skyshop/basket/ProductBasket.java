@@ -1,17 +1,21 @@
 package org.skypro.skyshop.basket;
 
 import org.skypro.skyshop.product.Product;
-import java.util.Iterator;
+
+import java.util.HashMap;
 import java.util.LinkedList;
 import java.util.List;
+import java.util.Map;
+
 
 
 public class ProductBasket {
-    private final List<Product> products = new LinkedList<>();
+    private final Map<String, List<Product>> products = new HashMap<>();
 
 
     public void addProduct(Product product) {
-        products.add(product);
+        List<Product> productsWithName = products.computeIfAbsent(product.getName(), k -> new LinkedList<>());
+        productsWithName.add(product);
     }
 
 
@@ -19,11 +23,13 @@ public class ProductBasket {
         int total = 0;
         int specialCount = 0;
 
-        for (Product product : products) {
-            System.out.println(product);
-            total += product.getPrice();
-            if (product.isSpecial()) {
-                specialCount++;
+        for (List<Product> productsWithName : products.values()) {
+            for (Product product : productsWithName) {
+                System.out.println(product);
+                total += product.getPrice();
+                if (product.isSpecial()) {
+                    specialCount++;
+                }
             }
         }
 
@@ -32,17 +38,10 @@ public class ProductBasket {
     }
 
     public List<Product> removeByName(String name) {
-        List<Product> removed = new LinkedList<>();
-        Iterator<Product> iterator = products.iterator();
-        while (iterator.hasNext()) {
-            Product product = iterator.next();
-            if (product.getName().equals(name)) {
-                iterator.remove();
-                removed.add(product);
-            }
-        }
-        return removed;
+        List<Product> removed = products.remove(name);
+        return removed != null ? removed : new LinkedList<>();
     }
+
 
 
 }

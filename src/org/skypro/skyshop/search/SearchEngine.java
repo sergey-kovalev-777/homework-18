@@ -2,7 +2,8 @@ package org.skypro.skyshop.search;
 
 import java.util.LinkedList;
 import java.util.List;
-
+import java.util.Map;
+import java.util.TreeMap;
 
 public class SearchEngine {
     private final List<Searchable> searchables = new LinkedList<>();
@@ -17,14 +18,14 @@ public class SearchEngine {
     }
 
 
-    public List<Searchable> search(String query) {
-        List<Searchable> results = new LinkedList<>();
+    public Map<String, Searchable> search(String query) {
+        Map<String, Searchable> results = new TreeMap<>();
         String queryLower = query.toLowerCase();
 
         for (Searchable searchable : searchables) {
             String termLower = searchable.getSearchTerm().toLowerCase();
             if (termLower.contains(queryLower)) {
-                results.add(searchable);
+                results.put(searchable.getSearchTerm(), searchable);
             }
         }
         return results;
