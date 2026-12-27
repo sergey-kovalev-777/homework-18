@@ -4,6 +4,7 @@ import java.util.Comparator;
 import java.util.HashSet;
 import java.util.Set;
 import java.util.TreeSet;
+import java.util.stream.Collectors;
 
 public class SearchEngine {
     private final Set<Searchable> searchables = new HashSet<>();
@@ -16,17 +17,12 @@ public class SearchEngine {
     }
 
     public Set<Searchable> search(String query) {
-        Set<Searchable> results = new TreeSet<>(new SearchableComparator());
         String queryLower = query.toLowerCase();
-
-        for (Searchable searchable : searchables) {
-            String termLower = searchable.getSearchTerm().toLowerCase();
-            if (termLower.contains(queryLower)) {
-                results.add(searchable);
-            }
-        }
-        return results;
+        return searchables.stream()
+                .filter(s -> s.getSearchTerm().toLowerCase().contains(queryLower))
+                .collect(Collectors.toCollection(() -> new TreeSet<>(new SearchableComparator())));
     }
+
 
     public Searchable findBest(String search) throws BestResultNotFound {
         Searchable best = null;
