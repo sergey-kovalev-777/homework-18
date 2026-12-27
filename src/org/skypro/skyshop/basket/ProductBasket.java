@@ -7,41 +7,39 @@ import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
 
-
-
 public class ProductBasket {
     private final Map<String, List<Product>> products = new HashMap<>();
-
 
     public void addProduct(Product product) {
         List<Product> productsWithName = products.computeIfAbsent(product.getName(), k -> new LinkedList<>());
         productsWithName.add(product);
     }
 
-
     public void print() {
-        int total = 0;
-        int specialCount = 0;
+        products.values().stream()
+                .flatMap(List::stream)
+                .forEach(product -> System.out.println(product));
 
-        for (List<Product> productsWithName : products.values()) {
-            for (Product product : productsWithName) {
-                System.out.println(product);
-                total += product.getPrice();
-                if (product.isSpecial()) {
-                    specialCount++;
-                }
-            }
-        }
+        System.out.println("Итого: " + getTotalPrice());
+        System.out.println("Специальных товаров: " + getSpecialCount());
+    }
 
-        System.out.println("Итого: " + total);
-        System.out.println("Специальных товаров: " + specialCount);
+    private int getTotalPrice() {
+        return products.values().stream()
+                .flatMap(List::stream)
+                .mapToInt(Product::getPrice)
+                .sum();
+    }
+
+    private long getSpecialCount() {
+        return products.values().stream()
+                .flatMap(List::stream)
+                .filter(Product::isSpecial)
+                .count();
     }
 
     public List<Product> removeByName(String name) {
         List<Product> removed = products.remove(name);
         return removed != null ? removed : new LinkedList<>();
     }
-
-
-
 }
